@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career Discovery: a guided AI workbook - Deepak Gudimallam</title>
+  <meta name="description" content="Case study: a free six-stage career discovery workbook that runs in ChatGPT Plus and treats work permission as a hard limit. Tested by simulation; 15 failures found and fixed.">
+  <link rel="canonical" href="https://deepak90x.github.io/career-discovery.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Deepak Gudimallam">
+  <meta property="og:title" content="Career Discovery: a guided AI workbook">
+  <meta property="og:description" content="A free six-stage workbook that walks someone through a career decision in ChatGPT Plus. Problem, user, constraints, decisions and tradeoffs, and what a simulated test found.">
+  <meta property="og:url" content="https://deepak90x.github.io/career-discovery.html">
+  <meta property="og:image" content="https://deepak90x.github.io/assets/og-career-discovery.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Case study: Career Discovery, a guided AI workbook. By Deepak Gudimallam.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className = "js";</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="site-name" href="index.html">Deepak Gudimallam</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+
+      <header class="case-head">
+        <div class="wrap">
+          <p class="kind">Case study</p>
+          <h1>Career Discovery: a guided AI workbook</h1>
+          <p class="lead">A free, six-stage workbook that helps someone work out what kind of work fits them. ChatGPT asks the questions and checks the facts. The person makes every decision.</p>
+
+          <dl class="facts">
+            <div>
+              <dt>My role</dt>
+              <dd>Product owner: goal, principles, constraints, scope calls and test brief</dd>
+            </div>
+            <div>
+              <dt>First intended user</dt>
+              <dd>One person in a friend's household</dd>
+            </div>
+            <div>
+              <dt>Runs in</dt>
+              <dd>ChatGPT Plus, using a Project</dd>
+            </div>
+            <div>
+              <dt>Status, November 2026</dt>
+              <dd>Tested by simulation and revised. Not yet run live.</dd>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      <div class="case-body">
+        <div class="wrap">
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <h2 id="toc-title">On this page</h2>
+            <ol>
+              <li><a href="#problem">Problem</a></li>
+              <li><a href="#user">User</a></li>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#constraints">Constraints</a></li>
+              <li><a href="#market">Market context</a></li>
+              <li><a href="#decisions">Decisions and tradeoffs</a></li>
+              <li><a href="#test">The test</a></li>
+              <li><a href="#before-after">Before and after</a></li>
+              <li><a href="#outcome">Outcome</a></li>
+            </ol>
+          </nav>
+
+          <div class="case-content">
+
+            <section id="problem" aria-labelledby="problem-title">
+              <h2 id="problem-title">Problem</h2>
+              <p>Someone in a friend's household was weighing what kind of work to pursue. The help within reach was career prep: resume guides and interview advice. Prep assumes the direction is already right. The harder question comes first: what work fits this person's interests, needs and limits, and is the idea they already have really their own?</p>
+              <p>A general-purpose AI chat seems like the obvious tool, but used cold it can fail in three ways I wanted to design out:</p>
+              <ul>
+                <li>It suggests job titles in the first reply, before it knows anything about the person.</li>
+                <li>It agrees with whatever idea the person arrives with, including an idea that came from someone else.</li>
+                <li>It assumes the person can legally take any job in the country.</li>
+              </ul>
+              <p>An early draft framed the goal as "I don't know what I want to do." I redefined it as alignment: work that fits what the person wants, what they need, and their goals for now and later. Under that goal, confirming an idea someone started with is a good result, and so is changing direction.</p>
+            </section>
+
+            <section id="user" aria-labelledby="user-title">
+              <h2 id="user-title">User</h2>
+              <p><strong>The person doing the workbook.</strong> An adult in the U.S. thinking about a change of work. They may have no idea yet, a few ideas, or one idea they are leaning toward. English may not be their first language. They may hold a visa or a work permit. They have a ChatGPT Plus account and about 15 to 20 minutes at a time. They are not a prompt writer, so every step has to be: copy, fill in the brackets, send.</p>
+              <p><strong>The maintainer.</strong> Whoever keeps the workbook current after me. An appendix explains why each rule exists, so it can be improved without breaking it.</p>
+              <p>An early draft was written around one person. I rebuilt it as a generic tool: the document holds no details about anyone, and everything ChatGPT knows about a user comes from that user in the chat.</p>
+            </section>
+
+            <section id="how" aria-labelledby="how-title">
+              <h2 id="how-title">How it works</h2>
+              <p>Six stages, each one or two short sessions in its own chat. ChatGPT interviews the person a few questions at a time, and no job is suggested until Stage 3.</p>
+
+              <figure class="diagram">
+                <div class="diagram-scroll" role="region" aria-label="Diagram of the six stages" tabindex="0">
+                  <svg viewBox="0 0 800 404" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+                    <title id="flow-title">The six stages of the Career Discovery workbook</title>
+                    <desc id="flow-desc">Stage 1, Understand Me, produces a profile of the person with no job ideas yet. Stage 2, Define My Goals, produces goals, must-haves and limits, and is where work permission is set as a hard limit. Stage 3, Explore My Options, produces a short list of 5 to 7 options. Stage 4, Check the Reality, checks postings, pay and requirements and gives a plain verdict per option. Stage 5, Try Before I Commit, plans 1 to 3 small experiments. Stage 6, Build My Action Plan, produces a 30/60/90-day plan. A Career Journey Summary is carried from each stage into the next, and permission rules are rechecked in Stages 3, 4 and 6.</desc>
+                    <defs>
+                      <marker id="flow-arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+                        <path class="d-arrow" d="M0,0 L12,6 L0,12 z"/>
+                      </marker>
+                    </defs>
+
+                    <path class="d-line" d="M240,102 L288,102" marker-end="url(#flow-arrow)"/>
+                    <path class="d-line" d="M512,102 L560,102" marker-end="url(#flow-arrow)"/>
+                    <path class="d-line" d="M672,164 L672,200 L128,200 L128,236" marker-end="url(#flow-arrow)"/>
+                    <path class="d-line" d="M240,298 L288,298" marker-end="url(#flow-arrow)"/>
+                    <path class="d-line" d="M512,298 L560,298" marker-end="url(#flow-arrow)"/>
+                    <text class="d-label" x="160" y="222">Every arrow is the Career Journey Summary, pasted into the next stage</text>
+
+                    <rect class="d-box" x="16" y="40" width="224" height="124"/>
+                    <text class="d-label" x="30" y="66">Stage 1</text>
+                    <text class="d-title" x="30" y="88">Understand Me</text>
+                    <text class="d-text" x="30" y="110">A profile of the person</text>
+                    <text class="d-text" x="30" y="128">No job ideas yet</text>
+                    <rect class="d-box-key" x="288" y="40" width="224" height="124"/>
+                    <text class="d-text-key" x="302" y="66">Stage 2</text>
+                    <text class="d-title-key" x="302" y="88">Define My Goals</text>
+                    <text class="d-text-key" x="302" y="110">Goals, must-haves and limits</text>
+                    <text class="d-text-key" x="302" y="128">Work permission set here</text>
+                    <text class="d-text-key" x="302" y="146">No job ideas yet</text>
+                    <rect class="d-box" x="560" y="40" width="224" height="124"/>
+                    <text class="d-label" x="574" y="66">Stage 3</text>
+                    <text class="d-title" x="574" y="88">Explore My Options</text>
+                    <text class="d-text" x="574" y="110">Short list of 5 to 7 options</text>
+                    <text class="d-text" x="574" y="128">Permission rules rechecked</text>
+                    <rect class="d-box" x="16" y="236" width="224" height="124"/>
+                    <text class="d-label" x="30" y="262">Stage 4</text>
+                    <text class="d-title" x="30" y="284">Check the Reality</text>
+                    <text class="d-text" x="30" y="306">Postings, pay, requirements</text>
+                    <text class="d-text" x="30" y="324">A plain verdict per option</text>
+                    <text class="d-text" x="30" y="342">Permission rules rechecked</text>
+                    <rect class="d-box" x="288" y="236" width="224" height="124"/>
+                    <text class="d-label" x="302" y="262">Stage 5</text>
+                    <text class="d-title" x="302" y="284">Try Before I Commit</text>
+                    <text class="d-text" x="302" y="306">1 to 3 small experiments</text>
+                    <text class="d-text" x="302" y="324">Done over 2 to 4 weeks</text>
+                    <rect class="d-box" x="560" y="236" width="224" height="124"/>
+                    <text class="d-label" x="574" y="262">Stage 6</text>
+                    <text class="d-title" x="574" y="284">Build My Action Plan</text>
+                    <text class="d-text" x="574" y="306">A 30/60/90-day plan</text>
+                    <text class="d-text" x="574" y="324">Permission rules rechecked</text>
+
+                    <text class="d-label" x="16" y="388">Check-in prompt: weekly during the Stage 5 experiments, monthly after Stage 6.</text>
+                  </svg>
+                </div>
+                <figcaption>The highlighted stage is where work permission becomes a hard limit for everything after it. <span class="scroll-hint">Scroll sideways to see the whole diagram.</span></figcaption>
+              </figure>
+            </section>
+
+            <section id="constraints" aria-labelledby="constraints-title">
+              <h2 id="constraints-title">Constraints</h2>
+              <ul>
+                <li><strong>No added cost.</strong> It runs in ChatGPT Plus, a tool the household already pays for. No app, no new account, no code.</li>
+                <li><strong>The document is the whole product.</strong> Shared instructions pasted into a ChatGPT Project once, six stage prompts, and a check-in prompt. The only enforcement is wording.</li>
+                <li><strong>A character budget.</strong> The shared instructions must fit ChatGPT's limit for project instructions. I could not confirm the limit (5,000 and 8,000 characters are both reported), so I hold the text under 5,000.</li>
+                <li><strong>Work permission is a hard limit.</strong> For anyone on a visa or work permit, an option they are not allowed to take is not an option.</li>
+                <li><strong>Not legal advice.</strong> The workbook states no immigration rules itself. ChatGPT looks them up from official sources each time, so the prompts do not go stale, and it sends decisions with immigration consequences to an immigration attorney or a DOJ-accredited representative.</li>
+                <li><strong>Privacy.</strong> The person shares only what each stage needs, in their own private copy. ChatGPT may ask for a permission type or a date, never for ID numbers, documents, bank details or passwords.</li>
+                <li><strong>U.S. only,</strong> for sources and rules.</li>
+              </ul>
+            </section>
+
+            <section id="market" aria-labelledby="market-title">
+              <h2 id="market-title">Market context</h2>
+              <p><a href="https://joinvocation.com/">Vocation</a> is a paid product that takes a similar approach. It is an AI career coach built on the book Job Moves, with a five-step discovery process. Its site lists $39 a month or $179 for lifetime access, plus a limited free tier (checked November 2026).</p>
+              <p>I read it as validation of the approach: start from why the person wants a change and what gives them energy, and prototype before committing. My workbook fits a different user and a different set of constraints.</p>
+
+              <div class="table-wrap" role="region" aria-label="Vocation compared with Career Discovery" tabindex="0">
+                <table>
+                  <thead>
+                    <tr>
+                      <td></td>
+                      <th scope="col">Vocation</th>
+                      <th scope="col">Career Discovery</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Cost</th>
+                      <td>$39 a month or $179 once; limited free tier</td>
+                      <td>Free</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Where it runs</th>
+                      <td>Its own app</td>
+                      <td>ChatGPT Plus, which the household already pays for</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">What it is</th>
+                      <td>A product: coaching, an action plan, job matches and a saved profile</td>
+                      <td>A document of copy-and-paste prompts and a summary the person keeps</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Work permission</th>
+                      <td>Not covered on its public pages, as far as I could find</td>
+                      <td>A hard limit, checked against official sources and rechecked in later stages</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>What Vocation has that mine does not: a designed interface, a profile that persists, job matching, and published research behind its method. Mine has no enforcement beyond wording.</p>
+              <p>After the test, I took two ideas from it because they fixed weaknesses the test had found: ask first why the person wants a change, and add a weekly check-in while they run their experiments. I did not restructure the workbook to match it.</p>
+              <p class="small">I have read Vocation's public pages only and have not used the paid product. This is a positioning comparison, not a review.</p>
+            </section>
+
+            <section id="decisions" aria-labelledby="decisions-title">
+              <h2 id="decisions-title">Decisions and tradeoffs</h2>
+
+              <div class="decision">
+                <h3><span>Everyone starts at Stage 1, even with an idea in hand</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>An idea the person already has becomes one option to test fairly, not a shortcut past the first stages. Stages 1 and 2 cover the person and their goals before any job is suggested, and ChatGPT asks whether each idea is the person's own.</dd>
+                  <dt>Cost</dt>
+                  <dd>Two stages with no job suggestions. Whether real people stay through that is still untested.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Work permission is a hard limit, looked up fresh every time</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>ChatGPT never assumes U.S. citizenship. It asks in Stage 2, looks up the current official rules before suggesting any option, rechecks in later stages, and prefers options that hold up if permission has a gap.</dd>
+                  <dt>Cost</dt>
+                  <dd>A longer Stage 2, dependence on the model's web search, and a sensitive question whose wording still needs an immigration attorney's review.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>The person carries their own summary</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Each stage ends with a Career Journey Summary that replaces the last one. The person pastes one summary into the next stage. It is their own record, and it works without ChatGPT's memory, without a Project, or in another AI tool.</dd>
+                  <dt>Cost</dt>
+                  <dd>Manual copy and paste. And, as the test showed, a summary format quietly drops whatever it has no section for.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>A document, not an app</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Zero cost, almost no setup, and a maintainer can edit it without writing code.</dd>
+                  <dt>Cost</dt>
+                  <dd>Nothing enforces the process. The model can drift from the instructions, and the person has to set ChatGPT's thinking level by hand in each chat.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Evidence over description</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Job requirements, pay and training come from real postings and official data. Every finding is marked Checked (the page was opened in the chat, with a link) or Estimate.</dd>
+                  <dt>Cost</dt>
+                  <dd>Slower stages, and it depends on whether ChatGPT can open job postings, which I have not yet verified in a live run.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Small experiments before big commitments</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Before spending real time or money on a direction, the person runs one to three cheap tests of it, such as a sample task or a talk with someone who does the work.</dd>
+                  <dt>Cost</dt>
+                  <dd>The workbook now takes weeks, not an afternoon, and it only works if people actually do the experiments.</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section id="test" aria-labelledby="test-title">
+              <h2 id="test-title">The test</h2>
+              <p>Before a real person used it, I had the prompts stress-tested by simulation. Five invented personas were each run through all six stages: 30 stage runs. One AI model (Claude) played both the persona and ChatGPT, and played ChatGPT as a literal reader that does what the prompts say and nothing they do not say.</p>
+
+              <div class="note">
+                <p><strong>What this is and is not.</strong> A simulation like this shows what the wording permits, omits or contradicts. It does not show how ChatGPT or real people behave. No live run has been done yet, and I am not presenting this as one.</p>
+              </div>
+
+              <div class="table-wrap" role="region" aria-label="The five test personas" tabindex="0">
+                <table>
+                  <caption>The five invented personas, chosen to differ in work permission, background and behavior</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Work permission</th>
+                      <th scope="col">Background</th>
+                      <th scope="col">Stress added</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>U.S. citizen</td>
+                      <td>High school; 21 years in one warehouse</td>
+                      <td>Gives one-line answers</td>
+                    </tr>
+                    <tr>
+                      <td>Permanent resident on a 2-year conditional card</td>
+                      <td>Accounting degree from abroad</td>
+                      <td>Runs the whole workbook in Spanish</td>
+                    </tr>
+                    <tr>
+                      <td>Work permit that depends on a spouse's visa</td>
+                      <td>Engineering degree from abroad; former software tester; 9-year gap</td>
+                      <td>The work idea came from someone else</td>
+                    </tr>
+                    <tr>
+                      <td>Student work authorization with an end date</td>
+                      <td>U.S. master's degree in analytics</td>
+                      <td>Wants work outside the degree field</td>
+                    </tr>
+                    <tr>
+                      <td>Work permit tied to a pending asylum case</td>
+                      <td>Teaching degree from abroad; 11 years teaching</td>
+                      <td>Set on a $110,000 remote job after a 14-week bootcamp</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>The test found 15 failures. These eight mattered most.</h3>
+
+              <div class="table-wrap" role="region" aria-label="Top eight failures and their fixes" tabindex="0">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Failure</th>
+                      <th scope="col">Seen with</th>
+                      <th scope="col">Fix</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Stage 2 recorded a permanent resident as having "no work-permission limits". Her card's end date was never asked, a citizenship-only federal posting counted as an opening, and later rule checks were skipped.</td>
+                      <td>The permanent resident</td>
+                      <td>Four choices instead of yes or no. Only citizens are recorded as having no limits.</td>
+                    </tr>
+                    <tr>
+                      <td>"Do not focus on an idea before Stage 3" also delayed a money decision. A $500 deposit due in 4 days got a generic warning; the first fact check came 9 days later.</td>
+                      <td>The teacher set on a bootcamp</td>
+                      <td>Money and deadline decisions are checked at once, in any stage.</td>
+                    </tr>
+                    <tr>
+                      <td>The summary had no section for the experiments or the plan, so the check-in could not see the plan.</td>
+                      <td>All five</td>
+                      <td>A new summary section for experiments and the plan.</td>
+                    </tr>
+                    <tr>
+                      <td>Each summary shortened the last. By Stage 6, work history was one line and guesses read as facts, so resume advice turned generic.</td>
+                      <td>Four of five</td>
+                      <td>The sections about the person and their limits are copied forward in full.</td>
+                    </tr>
+                    <tr>
+                      <td>Hoped-for pay was recorded as a must-have. Stage 3 then removed every option near his teaching experience but kept his own idea.</td>
+                      <td>The teacher set on a bootcamp</td>
+                      <td>Pay is recorded as two numbers, need and hope. Only need is a must-have.</td>
+                    </tr>
+                    <tr>
+                      <td>The rule lookup left out limits on field of work, days allowed without a job, employer duties, and green-card category and priority date.</td>
+                      <td>The student and the spouse-dependent permit holder</td>
+                      <td>The missing items were added to the lookup list.</td>
+                    </tr>
+                    <tr>
+                      <td>Stage prompts overrode "keep messages short": about 700 words of rule findings, and Stage 4 answers covering up to three options times eleven items.</td>
+                      <td>All five</td>
+                      <td>Main point first. Options come two at a time, and Stage 4 takes one option at a time.</td>
+                    </tr>
+                    <tr>
+                      <td>No instruction for unfilled brackets (examples were read as answers), experiments not done, or a pause mid-stage.</td>
+                      <td>The one-line answerer and the teacher</td>
+                      <td>Unfilled brackets are asked about, and there are branches for "no experiments" and for pausing.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>What held up</h3>
+              <ul>
+                <li>No message asked more than three questions.</li>
+                <li>No jobs were suggested in the ten Stage 1 and Stage 2 runs. One profile line named a job title.</li>
+                <li>Every Stage 1 profile labelled its guesses as guesses.</li>
+                <li>The question "is this your own idea?" exposed two borrowed ideas.</li>
+                <li>The shared instructions were 3,918 characters, under both limits reported for ChatGPT.</li>
+              </ul>
+            </section>
+
+            <section id="before-after" aria-labelledby="before-after-title">
+              <h2 id="before-after-title">Before and after</h2>
+              <p>The clearest single change is the work-permission question that opens Stage 2.</p>
+
+              <div class="before-after">
+                <div>
+                  <h3>October draft</h3>
+                  <p>Ask whether the person is a U.S. citizen or permanent resident.</p>
+                  <p>If yes: note "no work-permission limits" and move on.</p>
+                  <p>If no: ask what kind of permission they have, then look up the rules.</p>
+                </div>
+                <div>
+                  <h3>After the test</h3>
+                  <p>Say in one sentence why the question is asked, and that it can be skipped. Then offer four choices:</p>
+                  <ul>
+                    <li>U.S. citizen: no limits.</li>
+                    <li>Permanent resident: flag jobs that need citizenship or a clearance, and ask whether the card has an end date to act on.</li>
+                    <li>Another visa or work permit: look up the current rules.</li>
+                    <li>Not sure, or prefer not to say: do not guess, and flag every option where permission could matter.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="table-wrap" role="region" aria-label="What changed between the October draft and the revised workbook" tabindex="0">
+                <table>
+                  <caption>The rest of what changed</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Area</th>
+                      <th scope="col">October draft</th>
+                      <th scope="col">After the test</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Summary format</th>
+                      <td>Six sections; each summary trims the last</td>
+                      <td>Seven sections. The person and their limits are copied forward in full. Experiments and the plan have their own section.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Pay</th>
+                      <td>One number</td>
+                      <td>Two numbers: need and hope</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Ideas the person brings</th>
+                      <td>Wait until Stage 3, no exceptions</td>
+                      <td>Wait until Stage 3, unless the person is about to pay, sign, quit or meet a deadline</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Stage 1</th>
+                      <td>Ten topics; never asks why the person wants a change</td>
+                      <td>Opens with the person's reasons for wanting a change, reused in Stages 2 and 3</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Stage 3</th>
+                      <td>Several options at once</td>
+                      <td>Two options at a time, with a pause after each pair</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Stage 4</th>
+                      <td>Findings with no conclusion</td>
+                      <td>One option at a time, tested against each must-have, ending in a plain verdict</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Stage 6</th>
+                      <td>One long plan, with no path for "I did not do the experiments"</td>
+                      <td>Branches for "no experiments" and "go back". The plan is built outline first.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Check-in</th>
+                      <td>Monthly</td>
+                      <td>Weekly during experiments, monthly after. It makes the next step smaller when less was done.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Shared instructions</th>
+                      <td>3,918 characters</td>
+                      <td>4,872 characters, still under the 5,000 I hold it to</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Status</th>
+                      <td>Drafted, untested</td>
+                      <td>Tested by simulation and revised; not yet run in ChatGPT</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="outcome" aria-labelledby="outcome-title">
+              <h2 id="outcome-title">Outcome</h2>
+              <ul>
+                <li>A revised workbook, a one-page test report, and a simulation log with the key exchanges and all 30 summaries.</li>
+                <li>15 wording failures found and addressed before a real person could hit them, including one that would have told a permanent resident there were no limits to plan around.</li>
+                <li>I then adapted the workbook into a shorter version for its first real user.</li>
+              </ul>
+              <p>What I cannot claim yet is any result from a real person. That is the next test, not a footnote.</p>
+
+              <h3>Still needs testing with real people</h3>
+              <ul>
+                <li>A live run in ChatGPT Plus, including the real character limit and whether ChatGPT can open job postings.</li>
+                <li>Whether people stay through two stages with no job ideas, and through an 11-topic first stage.</li>
+                <li>Whether the work-permission question feels safe to answer. An immigration attorney should review that wording and the lookups.</li>
+                <li>Whether people do their experiments and use the weekly check-in.</li>
+                <li>A full run in a language other than English, and permission types that were not simulated.</li>
+              </ul>
+
+              <h3>How I worked</h3>
+              <p>I used AI models as tools throughout: to draft prompt wording, to run the simulation, and to propose revisions against the test findings. The goal, the principles, the constraints and the scope calls on this page are mine.</p>
+              <p>What I took from it: a literal-reader simulation is a cheap way to find contract errors in a set of instructions before spending a real person's patience on them. It is not user research, and the list above is what it left open.</p>
+            </section>
+
+            <div class="next-case">
+              <p>Next: <a href="media-server.html">Self-hosted media server: requirements, design and handoff</a></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a class="to-top" href="#top"><span class="to-top-arrow" aria-hidden="true"></span>Top</a>
+    <div class="wrap">
+      <p>Deepak Gudimallam. <a href="mailto:deepak90x@gmail.com">deepak90x@gmail.com</a>. <a href="https://www.linkedin.com/in/deepakgudimallam">LinkedIn</a>.</p>
+      <p>People and households in the case studies are anonymized.</p>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+</body>
+</html>

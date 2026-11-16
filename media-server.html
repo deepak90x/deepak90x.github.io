@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-hosted media server: requirements, design and handoff - Deepak Gudimallam</title>
+  <meta name="description" content="Case study: overhauling a friend's self-hosted Plex media server. Requirements for security, privacy and performance, the design decisions and tradeoffs, an architecture diagram, and the handoff.">
+  <link rel="canonical" href="https://deepak90x.github.io/media-server.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Deepak Gudimallam">
+  <meta property="og:title" content="Self-hosted media server: requirements, design and handoff">
+  <meta property="og:description" content="I set the security, privacy and performance requirements for a friend's self-hosted Plex server, made the design calls, and documented it so he maintains it himself.">
+  <meta property="og:url" content="https://deepak90x.github.io/media-server.html">
+  <meta property="og:image" content="https://deepak90x.github.io/assets/og-media-server.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Case study: Self-hosted media server: requirements, design and handoff. By Deepak Gudimallam.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className = "js";</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="site-name" href="index.html">Deepak Gudimallam</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+
+      <header class="case-head">
+        <div class="wrap">
+          <p class="kind">Case study</p>
+          <h1>Self-hosted media server: requirements, design and handoff</h1>
+          <p class="lead">A friend asked me to overhaul the self-hosted media server he had set up. I set the requirements for security, privacy and performance, made the design calls, and wrote the documentation he now maintains it from.</p>
+
+          <dl class="facts">
+            <div>
+              <dt>My role</dt>
+              <dd>Requirements, design decisions, setup, documentation and handoff</dd>
+            </div>
+            <div>
+              <dt>Users</dt>
+              <dd>The owner, his household, and a few invited remote viewers</dd>
+            </div>
+            <div>
+              <dt>Built on</dt>
+              <dd>A Windows PC, Plex Media Server and Docker</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Handed over. The owner maintains and updates it himself.</dd>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      <div class="case-body">
+        <div class="wrap">
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <h2 id="toc-title">On this page</h2>
+            <ol>
+              <li><a href="#problem">Problem</a></li>
+              <li><a href="#user">Users</a></li>
+              <li><a href="#constraints">Constraints</a></li>
+              <li><a href="#requirements">Requirements</a></li>
+              <li><a href="#architecture">Architecture</a></li>
+              <li><a href="#decisions">Decisions and tradeoffs</a></li>
+              <li><a href="#outcome">Outcome</a></li>
+            </ol>
+          </nav>
+
+          <div class="case-content">
+
+            <div class="note">
+              <p><strong>Scope of this write-up.</strong> It covers the serving side of the system: storage, playback, what is reachable from outside, monitoring, documentation and handoff. It is someone's home, so names, addresses, device models and settings are left out on purpose.</p>
+            </div>
+
+            <section id="problem" aria-labelledby="problem-title">
+              <h2 id="problem-title">Problem</h2>
+              <p>My friend had built a media server himself, found it lacking on several fronts, and asked me to overhaul it.</p>
+              <p>One fault was concrete. The media server ran inside a container on a bridged network, which put it on a different subnet from the rest of the house. It saw the TVs in the next room as outside clients and throttled their streams as if they were remote.</p>
+              <p>The larger job was less visible. The system needed stated goals, a written standard for what the library should hold, a rule for what may face the internet, and a way to rebuild it from nothing, so that the person who owns it would not need me afterward.</p>
+            </section>
+
+            <section id="user" aria-labelledby="user-title">
+              <h2 id="user-title">Users</h2>
+              <ul>
+                <li><strong>The owner.</strong> Comfortable running a PC and containers, and the one person who has to keep all of it working after handoff.</li>
+                <li><strong>The household.</strong> They watch on several screens and want a title to start at once, at full quality, without knowing why it might not.</li>
+                <li><strong>A few invited remote viewers.</strong> Friends watching from their own homes, on their own TVs and connections.</li>
+              </ul>
+            </section>
+
+            <section id="constraints" aria-labelledby="constraints-title">
+              <h2 id="constraints-title">Constraints</h2>
+              <ul>
+                <li><strong>Existing hardware.</strong> The server is a general-purpose Windows desktop he already owned, set up for quiet, low-power running. No new server.</li>
+                <li><strong>Existing platform.</strong> Windows and Docker, which he already ran.</li>
+                <li><strong>Wi-Fi only.</strong> The home runs on consumer mesh Wi-Fi and wiring the server was not feasible. That makes format compatibility matter more than raw transcoding power.</li>
+                <li><strong>A mixed set of screens.</strong> TVs using their built-in apps, a streaming stick, a tablet, and remote viewers' TVs. They differ in which HDR and audio formats they can play directly.</li>
+                <li><strong>An audio path with a weak link.</strong> The sound system could decode lossless audio, but at the time no device feeding it could pass lossless audio through. A streaming box that can was planned.</li>
+                <li><strong>One maintainer, and not me.</strong></li>
+              </ul>
+            </section>
+
+            <section id="requirements" aria-labelledby="requirements-title">
+              <h2 id="requirements-title">Requirements I set</h2>
+              <p>These sit at the top of the design document as a short list of non-negotiables. Every later decision had to answer to them.</p>
+              <div class="cols">
+                <div>
+                  <h3>Security and privacy</h3>
+                  <p>One service may be reachable from the internet: the media server, and only when remote access is on. Every admin and monitoring page is reachable from the home network only. Playback monitoring is self-hosted and local-only as well.</p>
+                </div>
+                <div>
+                  <h3>Performance</h3>
+                  <p>Direct play is the goal: the screen plays the file as stored. Transcoding, where the server converts the file on the fly, is a fallback and not a target. One main version per title, chosen to play directly on as many screens as possible.</p>
+                </div>
+                <div>
+                  <h3>Maintainability</h3>
+                  <p>Easy to rebuild, and no constant babysitting. The running system must not drift from the documented design. Recurring problems get a root-cause fix, not a repeated manual one.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="architecture" aria-labelledby="architecture-title">
+              <h2 id="architecture-title">Architecture</h2>
+              <p>The components on the serving side and how they connect. The highlighted, heavy-bordered box (Plex Media Server) is the only one reachable from outside the home.</p>
+
+              <figure class="diagram">
+                <div class="diagram-scroll" role="region" aria-label="Architecture diagram" tabindex="0">
+                  <svg viewBox="0 0 760 640" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg">
+                    <title id="arch-title">Architecture of the media server, serving side</title>
+                    <desc id="arch-desc">Invited remote viewers reach the home router, which passes media streaming to Plex Media Server on the server PC. Playback devices on the home network connect to Plex directly. Plex reads the library drive and uses a scratch drive for temporary transcodes. Three containers run beside it and are reachable from the home network only: Tautulli monitors Plex playback, and Kavita and Audiobookshelf serve books and audiobooks from the library drive. The owner administers everything from a browser on the home network.</desc>
+                    <defs>
+                      <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+                        <path class="d-arrow" d="M0,0 L12,6 L0,12 z"/>
+                      </marker>
+                    </defs>
+
+                    <!-- Zones -->
+                    <rect class="d-zone" x="16" y="16" width="384" height="100"/>
+                    <text class="d-zone-label" x="236" y="42">Outside the home</text>
+
+                    <rect class="d-zone" x="16" y="140" width="728" height="484"/>
+                    <text class="d-zone-label" x="142" y="164">Home network</text>
+
+                    <rect class="d-zone-solid" x="250" y="172" width="478" height="436"/>
+                    <text class="d-zone-label" x="266" y="196">Server PC (Windows)</text>
+
+                    <rect class="d-zone" x="514" y="210" width="198" height="300"/>
+                    <text class="d-zone-label" x="526" y="234">Docker containers</text>
+                    <text class="d-label" x="526" y="252">home network only</text>
+
+                    <!-- Connections -->
+                    <path class="d-line" d="M127,96 L127,180" marker-end="url(#arrow)"/>
+                    <path class="d-line" d="M222,225 L266,225" marker-end="url(#arrow)"/>
+                    <path class="d-line" d="M222,325 L238,325 L238,268 L266,268" marker-end="url(#arrow)"/>
+                    <path class="d-line" d="M276,294 L276,365 L286,365" marker-end="url(#arrow)"/>
+                    <path class="d-line" d="M276,365 L276,441 L286,441" marker-end="url(#arrow)"/>
+                    <path class="d-line" d="M526,282 L486,282" marker-end="url(#arrow)"/>
+                    <path class="d-line" d="M526,379 L500,379 L500,428 L486,428" marker-end="url(#arrow)"/>
+                    <path class="d-line" d="M526,454 L486,454" marker-end="url(#arrow)"/>
+                    <path class="d-line-local" d="M222,570 L613,570 L613,510" marker-end="url(#arrow)"/>
+                    <text class="d-label" x="286" y="592">Admin and monitoring pages: home network only</text>
+
+                    <!-- Outside -->
+                    <rect class="d-box" x="32" y="32" width="190" height="64"/>
+                    <text class="d-title" x="44" y="58">Remote viewers</text>
+                    <text class="d-text" x="44" y="78">invited, their own TVs</text>
+                    <text class="d-label" x="236" y="70">The only way in:</text>
+                    <text class="d-label" x="236" y="88">media streaming</text>
+
+                    <!-- Home network -->
+                    <rect class="d-box" x="32" y="180" width="190" height="70"/>
+                    <text class="d-title" x="44" y="208">Router and Wi-Fi</text>
+                    <text class="d-text" x="44" y="228">consumer mesh</text>
+
+                    <rect class="d-box" x="32" y="280" width="190" height="90"/>
+                    <text class="d-title" x="44" y="308">Playback devices</text>
+                    <text class="d-text" x="44" y="328">TVs, streaming stick,</text>
+                    <text class="d-text" x="44" y="346">tablet, sound system</text>
+                    <text class="d-label" x="32" y="392">Direct play over Wi-Fi</text>
+
+                    <rect class="d-box" x="32" y="514" width="190" height="70"/>
+                    <text class="d-title" x="44" y="542">Owner's browser</text>
+                    <text class="d-text" x="44" y="562">on the home network</text>
+
+                    <!-- Server PC -->
+                    <rect class="d-box-key" x="266" y="210" width="220" height="84"/>
+                    <text class="d-title-key" x="278" y="238">Plex Media Server</text>
+                    <text class="d-text-key" x="278" y="258">runs on the host,</text>
+                    <text class="d-text-key" x="278" y="276">not in a container</text>
+
+                    <rect class="d-box" x="286" y="334" width="200" height="62"/>
+                    <text class="d-title" x="298" y="360">Scratch SSD</text>
+                    <text class="d-text" x="298" y="380">temporary transcodes</text>
+
+                    <rect class="d-box" x="286" y="410" width="200" height="62"/>
+                    <text class="d-title" x="298" y="436">Library drive</text>
+                    <text class="d-text" x="298" y="456">all finished media</text>
+
+                    <rect class="d-box" x="286" y="486" width="200" height="62"/>
+                    <text class="d-title" x="298" y="512">System SSD</text>
+                    <text class="d-text" x="298" y="532">OS, apps, app settings</text>
+
+                    <!-- Containers -->
+                    <rect class="d-box" x="526" y="264" width="174" height="66"/>
+                    <text class="d-title" x="538" y="291">Tautulli</text>
+                    <text class="d-text" x="538" y="311">playback monitoring</text>
+
+                    <rect class="d-box" x="526" y="344" width="174" height="66"/>
+                    <text class="d-title" x="538" y="371">Kavita</text>
+                    <text class="d-text" x="538" y="391">books and comics</text>
+
+                    <rect class="d-box" x="526" y="424" width="174" height="66"/>
+                    <text class="d-title" x="538" y="451">Audiobookshelf</text>
+                    <text class="d-text" x="538" y="471">audiobooks</text>
+
+                    <!-- Legend -->
+                    <path class="d-line" d="M428,38 L472,38"/>
+                    <text class="d-label" x="484" y="42">Media and files</text>
+                    <path class="d-line-local" d="M428,66 L472,66"/>
+                    <text class="d-label" x="484" y="70">Admin, home network only</text>
+                    <rect class="d-box-key" x="428" y="84" width="44" height="20"/>
+                    <text class="d-label" x="484" y="98">Reachable from outside</text>
+                    <text class="d-label" x="484" y="116">when remote access is on</text>
+                  </svg>
+                </div>
+                <figcaption>Serving side only. <span class="scroll-hint">Scroll sideways to see the whole diagram.</span></figcaption>
+              </figure>
+
+              <h3>What each component does</h3>
+              <ul>
+                <li><strong>Plex Media Server</strong> organizes the library and streams it to every screen. It runs directly on the host PC.</li>
+                <li><strong>Router and Wi-Fi</strong> connect the screens in the house and pass remote viewers through to the media server, and to nothing else.</li>
+                <li><strong>Playback devices</strong> play files directly wherever they can. The format standard below exists to make that the normal case.</li>
+                <li><strong>Library drive</strong> holds finished media only. The <strong>scratch SSD</strong> absorbs temporary transcode files. The <strong>system SSD</strong> holds the operating system, the apps and their settings.</li>
+                <li><strong>Tautulli</strong> watches playback: which streams transcode, which devices struggle, what changes after an update.</li>
+                <li><strong>Kavita</strong> serves books and comics, and <strong>Audiobookshelf</strong> serves audiobooks, both from the library drive.</li>
+                <li><strong>Docker</strong> runs these supporting services in containers, so each can be updated or rebuilt on its own.</li>
+              </ul>
+            </section>
+
+            <section id="decisions" aria-labelledby="decisions-title">
+              <h2 id="decisions-title">Decisions and tradeoffs</h2>
+
+              <div class="decision">
+                <h3><span>Run the media server on the host, not in a container</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>The container's bridged network was the reason local screens looked remote and were throttled. Installed on the host, the media server sits on the home network itself and recognizes local screens as local, with no manual network setting to maintain.</dd>
+                  <dt>Cost</dt>
+                  <dd>One component now lives outside the container stack. It has its own updater, its own settings location, and its own lines in the backup and rebuild steps.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Fit the library to the screens instead of out-muscling them</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>On Wi-Fi, with mixed screens, every transcode is a risk to quality and reliability. I wrote a format standard from the actual device mix: a preferred resolution with a fallback, one HDR format that every screen plays as the baseline, and a better one preferred where available but never as the only path.</dd>
+                  <dt>Cost</dt>
+                  <dd>The theoretically best version of a title is sometimes passed over for one that every screen can play. A third HDR format that only one screen supports is not chased, and the standard has to be revisited whenever the devices change.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Dolby-first audio, always with a compatibility track</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>No device in the playback chain could pass lossless audio at the time, and DTS did not pass reliably end to end. So important titles carry a Dolby-compatible fallback track, and DTS is never the only audio path.</dd>
+                  <dt>Cost</dt>
+                  <dd>Extra storage for the second track, and lossless DTS is deliberately ranked lower than a Dolby alternative.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Design for the planned upgrade without depending on it</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>A streaming box that can pass lossless audio was on the way. The standard is tuned for that future state and still works without it, and the maintenance notes say what a healthy change in the playback stats will look like once it arrives.</dd>
+                  <dt>Cost</dt>
+                  <dd>Until the box arrived, the best audio in the library was not being heard in the living room.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>One door in</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Remote viewers need the media server and nothing else. Keeping every other service local-only makes the question "what is exposed?" answerable in one sentence, and makes it something the owner can check on a schedule.</dd>
+                  <dt>Cost</dt>
+                  <dd>No administering the system from outside the house, and no reading or listening away from home unless the owner later exposes those services deliberately and securely.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Give each drive one job</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Transcode churn stays off the system and library drives, and the library drive holds finished media only. Temporary files never sit in library folders.</dd>
+                  <dt>Cost</dt>
+                  <dd>More locations to document and to get right in a rebuild.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Use the right server for each kind of media</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>Books, comics and audiobooks need things a video server does not do well, such as reading direction and chapter tracking. They get dedicated servers that read from the same library drive.</dd>
+                  <dt>Cost</dt>
+                  <dd>Two more services to run, update and include in the rebuild order.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Treat the documentation as the handoff</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>The owner gets one design reference, not a progress log: system layout, format standards, the non-negotiables, a staged rebuild order with a validation step and end-to-end tests, a maintenance routine, and a change rule (small changes, one at a time, and update the document when a decision changes). Before writing the final version I listed the open questions and resolved them, so the document describes the system as built and not my guesses.</dd>
+                  <dt>Cost</dt>
+                  <dd>The document is one more thing that has to be kept current, and it only works if the owner keeps to the change rule.</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section id="outcome" aria-labelledby="outcome-title">
+              <h2 id="outcome-title">Outcome</h2>
+              <ul>
+                <li>The owner maintains and updates the system himself, working from the documentation.</li>
+                <li>Screens in the house are recognized as local, which removed the throttling that came from the bridged network.</li>
+                <li>We tested playback at home and remotely, including with invited viewers in other states, and it worked well in both.</li>
+                <li>At handoff the owner changed every password, and I reworked the home network setup.</li>
+              </ul>
+              <p>What I did not do is measure before and after: share of streams that play directly, remote stream quality, or time to rebuild. I am not claiming numbers I do not have. The monitoring tool already records most of what is needed, so next time I would take a baseline on the first day.</p>
+
+              <h3>How I worked</h3>
+              <p>I used AI assistants as research and documentation tools. The requirements, the decisions on this page and the tradeoffs are mine.</p>
+            </section>
+
+            <div class="next-case">
+              <p>Next: <a href="product-judgment.html">Benchmark winner or room winner: how I judge products</a></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a class="to-top" href="#top"><span class="to-top-arrow" aria-hidden="true"></span>Top</a>
+    <div class="wrap">
+      <p>Deepak Gudimallam. <a href="mailto:deepak90x@gmail.com">deepak90x@gmail.com</a>. <a href="https://www.linkedin.com/in/deepakgudimallam">LinkedIn</a>.</p>
+      <p>People and households in the case studies are anonymized.</p>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
