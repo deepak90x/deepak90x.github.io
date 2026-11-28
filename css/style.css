@@ -46,6 +46,9 @@
   --link: #0f52ba;
   --mark: #ff6b7a;      /* highlighter: decisions, work titles, the exposed service */
   --mark-ink: #151213;
+  --button: #9b1b30;    /* primary button: crimson */
+  --button-ink: #ffffff;
+  --button-hover: #7a1526;
 
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -63,6 +66,9 @@
     --muted: #bcb4b6;
     --rule: #453e40;
     --link: #7fb2ff;
+    --button: #ff6b7a;
+    --button-ink: #151213;
+    --button-hover: #ff8f9a;
   }
 }
 
@@ -324,13 +330,14 @@ strong {
 }
 
 .button-primary {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--button);
+  border-color: var(--button);
+  color: var(--button-ink);
 }
 
 .button-primary:hover {
-  background: var(--link);
-  border-color: var(--link);
+  background: var(--button-hover);
+  border-color: var(--button-hover);
 }
 
 .button-secondary {
@@ -411,7 +418,7 @@ strong {
 }
 
 @media (prefers-color-scheme: dark) {
-  /* Light text over a yellow band is hard to read, so use a yellow underline */
+  /* Light text over a coral band is hard to read, so use a coral underline */
   .work-list h3 a {
     background-image: none;
     text-decoration-color: var(--mark);
