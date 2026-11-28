@@ -647,6 +647,23 @@ strong {
   margin-bottom: 0;
 }
 
+/* "In short" summary at the top of a case study */
+.in-short {
+  margin: 0;
+}
+
+.in-short dt {
+  font-weight: 700;
+}
+
+.in-short dd {
+  margin: 0 0 0.75rem;
+}
+
+.in-short dd:last-child {
+  margin-bottom: 0;
+}
+
 /* Decisions: each call I made gets a highlighter mark */
 .decision {
   padding: 1.5rem 0;
@@ -758,6 +775,10 @@ strong {
   margin: 0;
 }
 
+.next-case p + p {
+  margin-top: 0.5rem;
+}
+
 /* 8. Tables ---------------------------------------------------------------- */
 .table-wrap {
   overflow-x: auto;
@@ -802,6 +823,27 @@ tbody th {
 th:last-child,
 td:last-child {
   padding-right: 0;
+}
+
+/* Long tables collapsed behind a native disclosure */
+details.more {
+  margin: 0 0 1.5rem;
+}
+
+details.more > summary {
+  font-weight: 700;
+  color: var(--link);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+
+details.more[open] > summary {
+  margin-bottom: 0.5rem;
+}
+
+details.more > .table-wrap {
+  margin-bottom: 0;
 }
 
 /* 9. Architecture diagram -------------------------------------------------- */

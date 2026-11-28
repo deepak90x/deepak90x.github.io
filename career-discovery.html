@@ -88,6 +88,17 @@
 
           <div class="case-content">
 
+            <div class="note">
+              <dl class="in-short">
+                <dt>Problem</dt>
+                <dd>Career help usually starts at resumes and interviews. The harder question comes first: what work fits this person's interests, needs and limits?</dd>
+                <dt>What I did</dt>
+                <dd>Defined a free six-stage workbook that runs in ChatGPT Plus and treats work permission as a hard limit, then had it stress-tested against five simulated users.</dd>
+                <dt>Result</dt>
+                <dd>15 failures found and fixed before a real person could hit them. Adapted for its first real user. No live results yet.</dd>
+              </dl>
+            </div>
+
             <section id="problem" aria-labelledby="problem-title">
               <h2 id="problem-title">Problem</h2>
               <p>Someone in a friend's household was weighing what kind of work to pursue. The help within reach was career prep: resume guides and interview advice. Prep assumes the direction is already right. The harder question comes first: what work fits this person's interests, needs and limits, and is the idea they already have really their own?</p>
@@ -298,101 +309,107 @@
                 <p><strong>What this is and is not.</strong> A simulation like this shows what the wording permits, omits or contradicts. It does not show how ChatGPT or real people behave. No live run has been done yet, and I am not presenting this as one.</p>
               </div>
 
-              <div class="table-wrap" role="region" aria-label="The five test personas" tabindex="0">
-                <table>
-                  <caption>The five invented personas, chosen to differ in work permission, background and behavior</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Work permission</th>
-                      <th scope="col">Background</th>
-                      <th scope="col">Stress added</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>U.S. citizen</td>
-                      <td>High school; 21 years in one warehouse</td>
-                      <td>Gives one-line answers</td>
-                    </tr>
-                    <tr>
-                      <td>Permanent resident on a 2-year conditional card</td>
-                      <td>Accounting degree from abroad</td>
-                      <td>Runs the whole workbook in Spanish</td>
-                    </tr>
-                    <tr>
-                      <td>Work permit that depends on a spouse's visa</td>
-                      <td>Engineering degree from abroad; former software tester; 9-year gap</td>
-                      <td>The work idea came from someone else</td>
-                    </tr>
-                    <tr>
-                      <td>Student work authorization with an end date</td>
-                      <td>U.S. master's degree in analytics</td>
-                      <td>Wants work outside the degree field</td>
-                    </tr>
-                    <tr>
-                      <td>Work permit tied to a pending asylum case</td>
-                      <td>Teaching degree from abroad; 11 years teaching</td>
-                      <td>Set on a $110,000 remote job after a 14-week bootcamp</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <details class="more">
+                <summary>Show the five personas</summary>
+                <div class="table-wrap" role="region" aria-label="The five test personas" tabindex="0">
+                  <table>
+                    <caption>The five invented personas, chosen to differ in work permission, background and behavior</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Work permission</th>
+                        <th scope="col">Background</th>
+                        <th scope="col">Stress added</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>U.S. citizen</td>
+                        <td>High school; 21 years in one warehouse</td>
+                        <td>Gives one-line answers</td>
+                      </tr>
+                      <tr>
+                        <td>Permanent resident on a 2-year conditional card</td>
+                        <td>Accounting degree from abroad</td>
+                        <td>Runs the whole workbook in Spanish</td>
+                      </tr>
+                      <tr>
+                        <td>Work permit that depends on a spouse's visa</td>
+                        <td>Engineering degree from abroad; former software tester; 9-year gap</td>
+                        <td>The work idea came from someone else</td>
+                      </tr>
+                      <tr>
+                        <td>Student work authorization with an end date</td>
+                        <td>U.S. master's degree in analytics</td>
+                        <td>Wants work outside the degree field</td>
+                      </tr>
+                      <tr>
+                        <td>Work permit tied to a pending asylum case</td>
+                        <td>Teaching degree from abroad; 11 years teaching</td>
+                        <td>Set on a $110,000 remote job after a 14-week bootcamp</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
 
               <h3>The test found 15 failures. These eight mattered most.</h3>
 
-              <div class="table-wrap" role="region" aria-label="Top eight failures and their fixes" tabindex="0">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Failure</th>
-                      <th scope="col">Seen with</th>
-                      <th scope="col">Fix</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Stage 2 recorded a permanent resident as having "no work-permission limits". Her card's end date was never asked, a citizenship-only federal posting counted as an opening, and later rule checks were skipped.</td>
-                      <td>The permanent resident</td>
-                      <td>Four choices instead of yes or no. Only citizens are recorded as having no limits.</td>
-                    </tr>
-                    <tr>
-                      <td>"Do not focus on an idea before Stage 3" also delayed a money decision. A $500 deposit due in 4 days got a generic warning; the first fact check came 9 days later.</td>
-                      <td>The teacher set on a bootcamp</td>
-                      <td>Money and deadline decisions are checked at once, in any stage.</td>
-                    </tr>
-                    <tr>
-                      <td>The summary had no section for the experiments or the plan, so the check-in could not see the plan.</td>
-                      <td>All five</td>
-                      <td>A new summary section for experiments and the plan.</td>
-                    </tr>
-                    <tr>
-                      <td>Each summary shortened the last. By Stage 6, work history was one line and guesses read as facts, so resume advice turned generic.</td>
-                      <td>Four of five</td>
-                      <td>The sections about the person and their limits are copied forward in full.</td>
-                    </tr>
-                    <tr>
-                      <td>Hoped-for pay was recorded as a must-have. Stage 3 then removed every option near his teaching experience but kept his own idea.</td>
-                      <td>The teacher set on a bootcamp</td>
-                      <td>Pay is recorded as two numbers, need and hope. Only need is a must-have.</td>
-                    </tr>
-                    <tr>
-                      <td>The rule lookup left out limits on field of work, days allowed without a job, employer duties, and green-card category and priority date.</td>
-                      <td>The student and the spouse-dependent permit holder</td>
-                      <td>The missing items were added to the lookup list.</td>
-                    </tr>
-                    <tr>
-                      <td>Stage prompts overrode "keep messages short": about 700 words of rule findings, and Stage 4 answers covering up to three options times eleven items.</td>
-                      <td>All five</td>
-                      <td>Main point first. Options come two at a time, and Stage 4 takes one option at a time.</td>
-                    </tr>
-                    <tr>
-                      <td>No instruction for unfilled brackets (examples were read as answers), experiments not done, or a pause mid-stage.</td>
-                      <td>The one-line answerer and the teacher</td>
-                      <td>Unfilled brackets are asked about, and there are branches for "no experiments" and for pausing.</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <details class="more">
+                <summary>Show the eight failures and their fixes</summary>
+                <div class="table-wrap" role="region" aria-label="Top eight failures and their fixes" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Failure</th>
+                        <th scope="col">Seen with</th>
+                        <th scope="col">Fix</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Stage 2 recorded a permanent resident as having "no work-permission limits". Her card's end date was never asked, a citizenship-only federal posting counted as an opening, and later rule checks were skipped.</td>
+                        <td>The permanent resident</td>
+                        <td>Four choices instead of yes or no. Only citizens are recorded as having no limits.</td>
+                      </tr>
+                      <tr>
+                        <td>"Do not focus on an idea before Stage 3" also delayed a money decision. A $500 deposit due in 4 days got a generic warning; the first fact check came 9 days later.</td>
+                        <td>The teacher set on a bootcamp</td>
+                        <td>Money and deadline decisions are checked at once, in any stage.</td>
+                      </tr>
+                      <tr>
+                        <td>The summary had no section for the experiments or the plan, so the check-in could not see the plan.</td>
+                        <td>All five</td>
+                        <td>A new summary section for experiments and the plan.</td>
+                      </tr>
+                      <tr>
+                        <td>Each summary shortened the last. By Stage 6, work history was one line and guesses read as facts, so resume advice turned generic.</td>
+                        <td>Four of five</td>
+                        <td>The sections about the person and their limits are copied forward in full.</td>
+                      </tr>
+                      <tr>
+                        <td>Hoped-for pay was recorded as a must-have. Stage 3 then removed every option near his teaching experience but kept his own idea.</td>
+                        <td>The teacher set on a bootcamp</td>
+                        <td>Pay is recorded as two numbers, need and hope. Only need is a must-have.</td>
+                      </tr>
+                      <tr>
+                        <td>The rule lookup left out limits on field of work, days allowed without a job, employer duties, and green-card category and priority date.</td>
+                        <td>The student and the spouse-dependent permit holder</td>
+                        <td>The missing items were added to the lookup list.</td>
+                      </tr>
+                      <tr>
+                        <td>Stage prompts overrode "keep messages short": about 700 words of rule findings, and Stage 4 answers covering up to three options times eleven items.</td>
+                        <td>All five</td>
+                        <td>Main point first. Options come two at a time, and Stage 4 takes one option at a time.</td>
+                      </tr>
+                      <tr>
+                        <td>No instruction for unfilled brackets (examples were read as answers), experiments not done, or a pause mid-stage.</td>
+                        <td>The one-line answerer and the teacher</td>
+                        <td>Unfilled brackets are asked about, and there are branches for "no experiments" and for pausing.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
 
               <h3>What held up</h3>
               <ul>
@@ -427,70 +444,73 @@
                 </div>
               </div>
 
-              <div class="table-wrap" role="region" aria-label="What changed between the October draft and the revised workbook" tabindex="0">
-                <table>
-                  <caption>The rest of what changed</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Area</th>
-                      <th scope="col">October draft</th>
-                      <th scope="col">After the test</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th scope="row">Summary format</th>
-                      <td>Six sections; each summary trims the last</td>
-                      <td>Seven sections. The person and their limits are copied forward in full. Experiments and the plan have their own section.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Pay</th>
-                      <td>One number</td>
-                      <td>Two numbers: need and hope</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Ideas the person brings</th>
-                      <td>Wait until Stage 3, no exceptions</td>
-                      <td>Wait until Stage 3, unless the person is about to pay, sign, quit or meet a deadline</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Stage 1</th>
-                      <td>Ten topics; never asks why the person wants a change</td>
-                      <td>Opens with the person's reasons for wanting a change, reused in Stages 2 and 3</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Stage 3</th>
-                      <td>Several options at once</td>
-                      <td>Two options at a time, with a pause after each pair</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Stage 4</th>
-                      <td>Findings with no conclusion</td>
-                      <td>One option at a time, tested against each must-have, ending in a plain verdict</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Stage 6</th>
-                      <td>One long plan, with no path for "I did not do the experiments"</td>
-                      <td>Branches for "no experiments" and "go back". The plan is built outline first.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Check-in</th>
-                      <td>Monthly</td>
-                      <td>Weekly during experiments, monthly after. It makes the next step smaller when less was done.</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Shared instructions</th>
-                      <td>3,918 characters</td>
-                      <td>4,872 characters, still under the 5,000 I hold it to</td>
-                    </tr>
-                    <tr>
-                      <th scope="row">Status</th>
-                      <td>Drafted, untested</td>
-                      <td>Tested by simulation and revised; not yet run in ChatGPT</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <details class="more">
+                <summary>Show the full list of changes</summary>
+                <div class="table-wrap" role="region" aria-label="What changed between the October draft and the revised workbook" tabindex="0">
+                  <table>
+                    <caption>The rest of what changed</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Area</th>
+                        <th scope="col">October draft</th>
+                        <th scope="col">After the test</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Summary format</th>
+                        <td>Six sections; each summary trims the last</td>
+                        <td>Seven sections. The person and their limits are copied forward in full. Experiments and the plan have their own section.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Pay</th>
+                        <td>One number</td>
+                        <td>Two numbers: need and hope</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Ideas the person brings</th>
+                        <td>Wait until Stage 3, no exceptions</td>
+                        <td>Wait until Stage 3, unless the person is about to pay, sign, quit or meet a deadline</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Stage 1</th>
+                        <td>Ten topics; never asks why the person wants a change</td>
+                        <td>Opens with the person's reasons for wanting a change, reused in Stages 2 and 3</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Stage 3</th>
+                        <td>Several options at once</td>
+                        <td>Two options at a time, with a pause after each pair</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Stage 4</th>
+                        <td>Findings with no conclusion</td>
+                        <td>One option at a time, tested against each must-have, ending in a plain verdict</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Stage 6</th>
+                        <td>One long plan, with no path for "I did not do the experiments"</td>
+                        <td>Branches for "no experiments" and "go back". The plan is built outline first.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Check-in</th>
+                        <td>Monthly</td>
+                        <td>Weekly during experiments, monthly after. It makes the next step smaller when less was done.</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Shared instructions</th>
+                        <td>3,918 characters</td>
+                        <td>4,872 characters, still under the 5,000 I hold it to</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Status</th>
+                        <td>Drafted, untested</td>
+                        <td>Tested by simulation and revised; not yet run in ChatGPT</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </section>
 
             <section id="outcome" aria-labelledby="outcome-title">
@@ -518,6 +538,7 @@
 
             <div class="next-case">
               <p>Next: <a href="media-server.html">Self-hosted media server: requirements, design and handoff</a></p>
+              <p><a href="index.html#work">All work</a></p>
             </div>
 
           </div>
