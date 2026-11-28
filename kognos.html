@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kognos: from zero to an exchange listing in under 4 months - Deepak Gudimallam</title>
+  <meta name="description" content="Case study: co-founding a 2-person venture and launching a client's coin from zero to an exchange listing in under 4 months. The fork-vs-build call, a bundled offer, and the price I should not have accepted.">
+  <link rel="canonical" href="https://deepak90x.github.io/kognos.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Deepak Gudimallam">
+  <meta property="og:title" content="Kognos: from zero to an exchange listing in under 4 months">
+  <meta property="og:description" content="Case study: co-founding a 2-person venture and launching a client's coin from zero to an exchange listing in under 4 months. The fork-vs-build call, a bundled offer, and the price I should not have accepted.">
+  <meta property="og:url" content="https://deepak90x.github.io/kognos.html">
+  <meta property="og:image" content="https://deepak90x.github.io/assets/og-kognos.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Case study: Kognos: from zero to an exchange listing in under 4 months. By Deepak Gudimallam.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className = "js";</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a class="site-name" href="index.html">Deepak Gudimallam</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#work">Work</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+
+      <header class="case-head">
+        <div class="wrap">
+          <p class="kind">Case study</p>
+          <h1>Kognos: from zero to an exchange listing in under 4 months</h1>
+
+          <dl class="facts">
+            <div>
+              <dt>My role</dt>
+              <dd>Co-Founder &amp; Product Manager. Product, client, finance, operations and infrastructure, with hands-on development support.</dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>A 2-person founding team, an offshore development team in India, and freelancers hired through Fiverr and Upwork.</dd>
+            </div>
+            <div>
+              <dt>Built on</dt>
+              <dd>A fork of Blackcoin (C++), a React Native mobile wallet, a ReactJS and PHP web platform, and AWS.</dd>
+            </div>
+            <div>
+              <dt>Dates</dt>
+              <dd>Aug 2017 - Feb 2020. The build and launch took under 4 months.</dd>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      <div class="case-body">
+        <div class="wrap">
+
+          <nav class="toc" aria-labelledby="toc-title">
+            <h2 id="toc-title">On this page</h2>
+            <ol>
+              <li><a href="#problem">Problem</a></li>
+              <li><a href="#client">Client and users</a></li>
+              <li><a href="#constraints">Constraints</a></li>
+              <li><a href="#shipped">What we shipped</a></li>
+              <li><a href="#how">How I ran it</a></li>
+              <li><a href="#decisions">Decisions and tradeoffs</a></li>
+              <li><a href="#results">Results</a></li>
+              <li><a href="#learned">What I learned</a></li>
+            </ol>
+          </nav>
+
+          <div class="case-content">
+
+            <div class="note">
+              <dl class="in-short">
+                <dt>Problem</dt>
+                <dd>A small-business client wanted its own coin, listed on a real exchange, fast. Businesses like this did not need a platform to build on. They needed the chain, the launch and the advice, delivered together.</dd>
+                <dt>What I did</dt>
+                <dd>Sold and ran a bundled offer, made the fork-vs-build call that fit the exchange's timeline, and managed a distributed team to a fixed launch date.</dd>
+                <dt>Result</dt>
+                <dd>Zero to a Bittrex listing in under 4 months, and ~$70k in daily trading volume reached within the first week. The deal closed at $60k, half of what I first quoted.</dd>
+              </dl>
+            </div>
+
+            <section id="problem" aria-labelledby="problem-title">
+              <h2 id="problem-title">Problem</h2>
+              <p>In 2017 small businesses wanted to launch their own coins, but what was on offer was either a platform to build on or engineering hours to buy. Neither fit. A business owner without an engineering team needed someone to set up the chain, launch it in public and advise on what came after. The real gap was in how the work was packaged, not in the technology.</p>
+            </section>
+
+            <section id="client" aria-labelledby="client-title">
+              <h2 id="client-title">Client and users</h2>
+              <p>The first client came through a personal connection: a small business that wanted its own coin on a major exchange. Behind the client were two groups of users: the client's own team, who had to run the coin after launch, and the people who would hold and trade it, who needed a wallet they could trust.</p>
+            </section>
+
+            <section id="constraints" aria-labelledby="constraints-title">
+              <h2 id="constraints-title">Constraints</h2>
+              <ul>
+                <li>A fixed delivery timeline of 4 months, set by the deal.</li>
+                <li>The exchange's integration requirements, which the chain had to meet before it could be listed.</li>
+                <li>A 2-person founding team. Everything else was contracted: an offshore team and individual freelancers.</li>
+                <li>No outside funding. The client deal paid for the build.</li>
+              </ul>
+            </section>
+
+            <section id="shipped" aria-labelledby="shipped-title">
+              <h2 id="shipped-title">What we shipped</h2>
+              <ul>
+                <li>EvoBlu, a Blackcoin-based blockchain.</li>
+                <li>A React Native mobile wallet and a web wallet.</li>
+                <li>A ReactJS and PHP web platform, with coin-launch pages and currency converters.</li>
+                <li>REST APIs for exchange integration and for onboarding new sub-chains.</li>
+                <li>Dev, test and prod environments on AWS.</li>
+                <li>Launch communications, including announcement posts on crypto community forums, and a post-launch roadmap shaped with the client.</li>
+              </ul>
+            </section>
+
+            <section id="how" aria-labelledby="how-title">
+              <h2 id="how-title">How I ran it</h2>
+              <p>I wrote the requirements, specifications, wireframes, test plans and roadmap, and ran scrum ceremonies and the backlog across the offshore team and the freelancers. The job was balancing features, technical debt and client requests against a launch date that could not move. When development stalled, I stepped in hands-on.</p>
+            </section>
+
+            <section id="decisions" aria-labelledby="decisions-title">
+              <h2 id="decisions-title">Decisions and tradeoffs</h2>
+              <div class="decision">
+                <h3><span>Fork an existing chain instead of building one</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>A chain built from scratch could not have met the exchange's integration requirements inside 4 months. Forking Blackcoin gave us a chain the exchange could already work with, and let the team spend its time on the wallet, the platform and the launch.</dd>
+                  <dt>Cost</dt>
+                  <dd>We inherited Blackcoin's design and its limits instead of choosing our own. Anything the base chain could not do was off the table for launch.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Sell a bundle, not a platform</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>The client did not want a platform to build on. It wanted a working coin and a successful launch. I structured the offer as one package: sub-chain setup, launch marketing and consulting. The $60k deal was built around that structure.</dd>
+                  <dt>Cost</dt>
+                  <dd>A services bundle needs people for every client. It does not scale the way a self-serve platform would.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Build the wallet in-house</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>A mobile wallet of our own set the offer apart and gave holders one place to start.</dd>
+                  <dt>Cost</dt>
+                  <dd>A second product to build and test inside the same 4 months, with the same team.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Close at half the price</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>I quoted $120k over 6 months. I had been without income for months, wanted certainty, and closed quickly at $60k over 4 months.</dd>
+                  <dt>Cost</dt>
+                  <dd>The client later told me that one or two more days of waiting would have gotten the original terms. Half the deal was lost to my own urgency, not to the client's budget.</dd>
+                </dl>
+              </div>
+
+              <div class="decision">
+                <h3><span>Stay independent after launch</span></h3>
+                <dl>
+                  <dt>Why</dt>
+                  <dd>In the first week after launch, the client proposed absorbing Kognos. I chose to stay independent so I could sell the same capability to new clients.</dd>
+                  <dt>Cost</dt>
+                  <dd>The 2018 crypto crash took the follow-on pipeline to zero.</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section id="results" aria-labelledby="results-title">
+              <h2 id="results-title">Results</h2>
+              <ul>
+                <li>Zero to a Bittrex listing in under 4 months. Bittrex was a top US exchange when the coin was listed in early 2018. It has since wound down its US operations, so the listing can no longer be checked on a live exchange.</li>
+                <li>~$70k in daily trading volume, reached within the first week.</li>
+                <li>A $60k client deal with a 4-month delivery.</li>
+              </ul>
+            </section>
+
+            <section id="learned" aria-labelledby="learned-title">
+              <h2 id="learned-title">What I learned</h2>
+              <ul>
+                <li>Never negotiate from urgency. The price I accepted was set by my situation, not by the value of the work. Decide the walk-away terms before the conversation, not during it.</li>
+                <li>Find the real shape of the problem. The request sounded technical. What the client needed was a bundle, and the bundle is what sold.</li>
+                <li>Ship the plain version on time. Forking was less impressive than building from scratch, and it is the reason the listing happened inside the deadline.</li>
+              </ul>
+            </section>
+
+            <div class="next-case">
+              <p>Next: <a href="career-discovery.html">Career Discovery: a guided AI workbook</a></p>
+              <p><a href="index.html#work">All work</a></p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <a class="to-top" href="#top"><span class="to-top-arrow" aria-hidden="true"></span>Top</a>
+    <div class="wrap">
+      <p>Deepak Gudimallam. <a href="mailto:deepak90x@gmail.com">deepak90x@gmail.com</a>. <a href="https://www.linkedin.com/in/deepakgudimallam">LinkedIn</a>.</p>
+      <p>People and households in the case studies are anonymized.</p>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
