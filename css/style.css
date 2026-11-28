@@ -38,14 +38,14 @@
 
 /* 2. Colors ---------------------------------------------------------------- */
 :root {
-  --paper: #f6f7f2;
-  --surface: #e8ece4;
-  --ink: #16233b;
-  --muted: #465168;
-  --rule: #b9c2cb;
-  --link: #0a5a52;
-  --mark: #ffd84d;      /* highlighter: decisions, work titles, the exposed service */
-  --mark-ink: #16233b;
+  --paper: #fbfafa;
+  --surface: #efecec;
+  --ink: #151213;
+  --muted: #5a5355;
+  --rule: #cdc6c7;
+  --link: #0f52ba;
+  --mark: #ff6b7a;      /* highlighter: decisions, work titles, the exposed service */
+  --mark-ink: #151213;
 
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -57,12 +57,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #111a2b;
-    --surface: #1b2740;
-    --ink: #eef1ea;
-    --muted: #b7c0ce;
-    --rule: #3c4c69;
-    --link: #86dccb;
+    --paper: #121011;
+    --surface: #1e1b1c;
+    --ink: #f4f1f1;
+    --muted: #bcb4b6;
+    --rule: #453e40;
+    --link: #7fb2ff;
   }
 }
 
